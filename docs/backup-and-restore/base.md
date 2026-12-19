@@ -135,7 +135,7 @@ three paths changed to your own (the ones below are only examples). Every
 command below uses them.
 
 ```
-REPO=~/masterhub-firmware
+REPO=~/icecold-masterhub-firmware
 BACKUP=~/masterhub-backup
 UPDATE_FILE=~/Downloads/masterhub-base.sys
 cd "$REPO"

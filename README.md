@@ -1,4 +1,4 @@
-# masterhub-firmware
+# icecold-masterhub-firmware
 
 Independent, open-source firmware for the Cooler Master MasterHub, a modular
 USB controller made of a Base and snap-on Modules (Key, Fader, Knob, Dial,
