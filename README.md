@@ -19,7 +19,7 @@ here when there are some.
 
 Ice Cold has two more repos: `icecold-masterhub`, the Linux Service that
 drives a MasterHub on its stock firmware, and `icecold-masterhub-accessories`,
-printable accessories for the Base.
+accessories you make yourself: printed parts so far, with room for boards.
 
 ## Status
 
