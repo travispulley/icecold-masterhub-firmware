@@ -32,8 +32,10 @@ feedback and testing all are:
 The tools here are developed on Linux first. Windows and macOS support are
 possible, and will come after it.
 
-Ice Cold has two more repos: `icecold-masterhub`, the Linux Service that
-drives a MasterHub on its stock firmware, and `icecold-masterhub-accessories`,
+Ice Cold has two more repos:
+[`icecold-masterhub`](https://github.com/travispulley/icecold-masterhub), the Linux Service that drives a
+MasterHub on its stock firmware, and
+[`icecold-masterhub-accessories`](https://github.com/travispulley/icecold-masterhub-accessories),
 accessories you make yourself: printed parts so far, with room for boards.
 
 ## Status
