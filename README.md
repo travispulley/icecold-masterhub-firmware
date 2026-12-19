@@ -1,12 +1,25 @@
 # Ice Cold MasterHub firmware
 
-Independent, open-source firmware for the Cooler Master MasterHub, a modular
-USB controller made of a Base and snap-on Modules (Key, Fader, Knob, Dial,
-Roller).
+Ice Cold's independent, open-source firmware for the Cooler Master MasterHub,
+a modular USB controller made of a Base and snap-on Modules (Key, Fader, Knob,
+Dial, Roller).
 
-This project is unofficial. It is not made, endorsed or supported by Cooler
+Ice Cold is unofficial. It is not made, endorsed or supported by Cooler
 Master. "MasterHub" and "Cooler Master" belong to their owners and are used
 here only to say which hardware this is for.
+
+**Experimental: no firmware from here has run on a MasterHub.** Firmware
+written to a device can leave it dead for good. No way back to Cooler Master's
+firmware has been written down or tried here: the backup procedure only reads
+the Base's flash, and there is no restore procedure yet. That backup means
+opening the Base and soldering to its board, which can damage it and may end
+its warranty. Whatever you do with this is at your own risk, and it comes with
+no warranty ([LICENSE](LICENSE)). Results from real hardware will be written
+here when there are some.
+
+Ice Cold has two more repos: `icecold-masterhub`, the Linux Service that
+drives a MasterHub on its stock firmware, and `icecold-masterhub-accessories`,
+printable accessories for the Base.
 
 ## Status
 
