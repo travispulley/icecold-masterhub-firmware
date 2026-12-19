@@ -17,6 +17,21 @@ its warranty. Whatever you do with this is at your own risk, and it comes with
 no warranty ([LICENSE](LICENSE)). Results from real hardware will be written
 here when there are some.
 
+**A work in progress, and your help is very much appreciated.** Contributions,
+feedback and testing all are:
+
+- **Read it, build it, run its tests**, and say what you found: in
+  [Discussions](https://github.com/travispulley/icecold-masterhub/discussions)
+  or in an issue here.
+- **Send a change**: [CONTRIBUTING.md](CONTRIBUTING.md) says how, and where
+  a fact about the hardware may come from.
+- **Please share it.** If you know someone with a MasterHub, or a place where
+  its owners talk, pass this on: a star, a post or a link is how it finds the
+  people it is for.
+
+The tools here are developed on Linux first. Windows and macOS support are
+possible, and will come after it.
+
 Ice Cold has two more repos: `icecold-masterhub`, the Linux Service that
 drives a MasterHub on its stock firmware, and `icecold-masterhub-accessories`,
 accessories you make yourself: printed parts so far, with room for boards.
