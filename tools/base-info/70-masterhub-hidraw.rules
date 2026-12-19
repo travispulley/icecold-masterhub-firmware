@@ -1,0 +1,12 @@
+# Cooler Master devices, MasterHub included: USB vendor id 2516.
+#
+# Gives the logged-in user read and write access to their HID nodes
+# (/dev/hidrawN) and USB device nodes, so that tools/base-info/base-info.py
+# can read the Base without root. The number is below 73 so that the uaccess
+# tag is in place before systemd-logind's seat rules apply it.
+#
+# Install (needs sudo), then unplug the Base and plug it back in:
+#   sudo install -m 644 tools/base-info/70-masterhub-hidraw.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2516", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="2516", TAG+="uaccess"

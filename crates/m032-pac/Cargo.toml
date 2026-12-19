@@ -1,0 +1,8 @@
+[package]
+name = "m032-pac"
+version = "0.1.0"
+description = "Register definitions for the Nuvoton M032LE3AE, written by hand from Nuvoton's Technical Reference Manual (unofficial)"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

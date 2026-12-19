@@ -1,0 +1,27 @@
+# OpenOCD for the read-only flash backup of the Base: run only through
+# tools/probe/read-m032.sh, which builds nothing and fetches nothing.
+#
+# Pinned twice: the Debian base image by digest and OpenOCD by its exact
+# Debian package version. The source of that version was reviewed in
+# docs/backup-and-restore/tool-review.md; change either pin and the review
+# has to be done again.
+#
+# Build (network is needed here and nowhere else):
+#   podman build --label masterhub.containerfile-sha256=$(sha256sum tools/probe/Containerfile | cut -d' ' -f1) \
+#     -t localhost/masterhub-openocd:0.12.0-3b2 tools/probe
+# read-m032.sh refuses an image whose label does not match this file.
+
+# debian:trixie (13.x), multi-arch index digest, created 2026-10-27
+FROM docker.io/library/debian:trixie@sha256:2dc419c6d7fe3dad0a2f9fd469c34cc90b0f9ba642d8fde837fe3d7d34a0e7f1
+
+# OpenOCD 0.12.0 with Debian's packaging revision 3 (binary rebuild +b2).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openocd=0.12.0-3+b2 \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -m 0555 /empty /out
+
+# OpenOCD's `find` looks in the working directory before its own scripts.
+# /empty holds nothing, so `find target/numicro.cfg` can only reach the
+# packaged /usr/share/openocd/scripts/target/numicro.cfg.
+WORKDIR /empty
+ENTRYPOINT ["/usr/bin/openocd"]

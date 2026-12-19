@@ -1,0 +1,8 @@
+[package]
+name = "mh-protocol"
+version = "0.1.0"
+description = "USB HID report parsing and replies for the Cooler Master MasterHub Base, Fader and Knob (unofficial)"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

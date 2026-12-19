@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "tools/*"]
+# Not Rust crates: the OpenOCD container and command file for the flash backup,
+# and the Python script that reads the Base's reports before it is opened.
+exclude = ["tools/probe", "tools/base-info"]
+
+[workspace.package]
+edition = "2021"
+license = "MPL-2.0"

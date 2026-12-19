@@ -1,0 +1,26 @@
+# Two debug probes are accepted, matched by USB id (and, for the Flipper, by
+# product string):
+#
+# 1. Raspberry Pi's debugprobe firmware (CMSIS-DAP), on a Pico, a Pico 2 or the
+#    Raspberry Pi Debug Probe: USB id 2e8a:000c (debugprobe v2.3.1,
+#    src/usb_descriptors.c: idVendor 0x2E8A, idProduct 0x000c).
+# 2. A Flipper Zero running the DAP Link app: USB id 0483:5740 and the product
+#    string "Combined VCP and CMSIS-DAP Adapter" (github.com/flipperdevices/
+#    flipperzero-good-faps, folder dap_link, commit
+#    6b838dc6ac03a6675048957063a35a7ed4f41f20, usb/dap_v2_usb.c). 0483:5740 is
+#    also the id a Flipper has without the app (Flipper's qFlipper udev rule
+#    matches it) and the generic id of a virtual serial port, so the id is
+#    never enough: a device with that id and any other product string is
+#    matched by nothing here.
+#
+# Gives the logged-in user read and write access to the probe's USB device
+# node, which tools/probe/read-m032.sh passes into the OpenOCD container. It
+# matches nothing else. The number is below 73 so that the uaccess tag is in
+# place before systemd-logind's seat rules apply it.
+#
+# Install (needs sudo), then unplug the probe and plug it back in (a Flipper:
+# leave the DAP Link app first, and start it again after the replug):
+#   sudo install -m 644 tools/probe/71-debug-probe.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="000c", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0483", ATTR{idProduct}=="5740", ATTR{product}=="Combined VCP and CMSIS-DAP Adapter", TAG+="uaccess"

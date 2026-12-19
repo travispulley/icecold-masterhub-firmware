@@ -1,0 +1,23 @@
+[package]
+name = "mh-backup"
+version = "0.1.0"
+description = "Judges a MasterHub flash backup and the OpenOCD command files used to take it, and takes the application image out of the vendor update file (unofficial)"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "mh_backup"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mh-backup"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+crc32fast = "1"
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
